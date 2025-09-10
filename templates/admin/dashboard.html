@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Painel Admin - RHMatch{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-shield-lock"></i> Painel Administrativo</h2>
+    <span class="badge bg-danger">Admin</span>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-3 mb-3">
+        <div class="card text-center border-primary">
+            <div class="card-body">
+                <i class="bi bi-people text-primary" style="font-size: 2rem;"></i>
+                <h3 class="card-title mt-2">{{ total_usuarios }}</h3>
+                <p class="card-text">Total Usuários</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <i class="bi bi-person-check text-success" style="font-size: 2rem;"></i>
+                <h3 class="card-title mt-2">{{ total_candidatos }}</h3>
+                <p class="card-text">Candidatos</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card text-center border-info">
+            <div class="card-body">
+                <i class="bi bi-briefcase text-info" style="font-size: 2rem;"></i>
+                <h3 class="card-title mt-2">{{ total_vagas }}</h3>
+                <p class="card-text">Vagas</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card text-center border-warning">
+            <div class="card-body">
+                <i class="bi bi-send text-warning" style="font-size: 2rem;"></i>
+                <h3 class="card-title mt-2">{{ total_candidaturas }}</h3>
+                <p class="card-text">Candidaturas</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-speedometer2"></i> Ações Rápidas</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('candidaturas_recebidas') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-list-check"></i> Ver Candidaturas
+                    </a>
+                    <a href="{{ url_for('vagas_publicas') }}" class="btn btn-outline-success">
+                        <i class="bi bi-briefcase"></i> Gerenciar Vagas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Informações do Sistema</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <small class="text-muted">Usuário Logado:</small>
+                        <p class="mb-2"><strong>{{ session.usuario_nome }}</strong></p>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Email:</small>
+                        <p class="mb-2"><strong>{{ session.usuario_email }}</strong></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <small class="text-muted">Tipo:</small>
+                        <p class="mb-2"><span class="badge bg-danger">Administrador</span></p>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">ID:</small>
+                        <p class="mb-2"><strong>{{ session.usuario_id }}</strong></p>
+                    </div>
+                </div>
+                <hr>
+                <div class="text-center">
+                    <small class="text-muted">RHMatch v1.0 - Sistema de Recrutamento</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="bi bi-lightning-charge"></i> Ações Rápidas</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-2">
+                <a href="{{ url_for('candidaturas_recebidas') }}" class="btn btn-primary w-100">
+                    <i class="bi bi-people"></i> Candidaturas
+                </a>
+            </div>
+            <div class="col-md-4 mb-2">
+                <a href="{{ url_for('vagas_publicas') }}" class="btn btn-success w-100">
+                    <i class="bi bi-briefcase"></i> Vagas
+                </a>
+            </div>
+            <div class="col-md-4 mb-2">
+                <a href="{{ url_for('debug_usuarios') }}" class="btn btn-info w-100">
+                    <i class="bi bi-database"></i> Ver Usuários
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

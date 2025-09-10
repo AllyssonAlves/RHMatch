@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Estatísticas - Admin RHMatch{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-bar-chart"></i> Estatísticas do Sistema</h2>
+    <span class="badge bg-info">Dashboard</span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Candidaturas por Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Quantidade</th>
+                                <th>Percentual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for status in candidaturas_por_status %}
+                            <tr>
+                                <td>
+                                    <span class="badge bg-{{ 'warning' if status.status == 'pendente' else 'success' if status.status == 'analisada' else 'secondary' }}">
+                                        {{ status.status|title }}
+                                    </span>
+                                </td>
+                                <td>{{ status.total }}</td>
+                                <td>
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="barra-progresso status-{{ status.id }}" 
+                                            data-percentual="{{ (status.total / candidaturas_por_status|sum(attribute='total') * 100)|round(1) }}">
+                                            {{ (status.total / candidaturas_por_status|sum(attribute='total') * 100)|round(1) }}%
+                                        </div>
+                                    </div>
+                                    <small>{{ (status.total / candidaturas_por_status|sum(attribute='total') * 100)|round(1) }}%</small>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-people"></i> Usuários por Mês</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Mês/Ano</th>
+                                <th>Novos Usuários</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for mes in usuarios_por_mes %}
+                            <tr>
+                                <td>{{ mes.mes }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress flex-grow-1 me-2" style="height: 10px;">
+                                            <div class="barra-grafico" 
+                                                data-valor="{{ mes.total }}" 
+                                                data-maximo="{{ usuarios_por_mes|max(attribute='total') }}">
+                                                {{ (mes.total / usuarios_por_mes|max(attribute='total') * 100)|round(1) }}%
+                                            </div>
+                                        </div>
+                                        <span>{{ mes.total }}</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Métricas do Sistema</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3">
+                            <i class="bi bi-database text-primary" style="font-size: 2rem;"></i>
+                            <h4 class="mt-2">{{ candidaturas_por_status|sum(attribute='total') }}</h4>
+                            <p class="text-muted mb-0">Total Candidaturas</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3">
+                            <i class="bi bi-person-plus text-success" style="font-size: 2rem;"></i>
+                            <h4 class="mt-2">{{ usuarios_por_mes|sum(attribute='total') }}</h4>
+                            <p class="text-muted mb-0">Total Usuários</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3">
+                            <i class="bi bi-graph-up-arrow text-warning" style="font-size: 2rem;"></i>
+                            <h4 class="mt-2">{{ usuarios_por_mes|length }}</h4>
+                            <p class="text-muted mb-0">Meses com Atividade</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3">
+                            <i class="bi bi-speedometer2 text-danger" style="font-size: 2rem;"></i>
+                            <h4 class="mt-2">{{ (candidaturas_por_status|sum(attribute='total') / usuarios_por_mes|sum(attribute='total'))|round(1) }}</h4>
+                            <p class="text-muted mb-0">Candidaturas/Usuário</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

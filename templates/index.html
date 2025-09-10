@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Início - RHMatch{% endblock %}
+
+{% block content %}
+<br>
+<br>
+<div class="hero-section bg-primary text-white py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Conectando Talentos com Oportunidades</h1>
+                <p class="lead mb-4">Sistema inteligente de recrutamento e seleção da RhMatch. Encontre os melhores talentos ou a vaga perfeita para sua carreira.</p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('cadastro') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-person-plus"></i> Cadastrar como Candidato
+                    </a>
+                    <a href="{{ url_for('vagas_publicas') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-search"></i> Ver Vagas
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="bi bi-people-fill" style="font-size: 8rem; opacity: 0.8;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row text-center mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-search-heart text-primary" style="font-size: 3rem;"></i>
+                    <h3 class="h4 mt-3">Encontre Sua Vaga</h3>
+                    <p>Descubra oportunidades que combinam com seu perfil e habilidades.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-graph-up-arrow text-primary" style="font-size: 3rem;"></i>
+                    <h3 class="h4 mt-3">Análise Inteligente</h3>
+                    <p>Sistema de matching inteligente que analisa compatibilidade entre candidatos e vagas.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-shield-check text-primary" style="font-size: 3rem;"></i>
+                    <h3 class="h4 mt-3">Processo Seguro</h3>
+                    <p>Seus dados protegidos com os mais altos padrões de segurança.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto text-center">
+            <h2 class="mb-4">Como Funciona</h2>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="step-number">1</div>
+                    <h4>Cadastre-se</h4>
+                    <p>Crie seu perfil em minutos</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="step-number">2</div>
+                    <h4>Candidate-se</h4>
+                    <p>Envie para vagas do seu interesse</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="step-number">3</div>
+                    <h4>Espere Contato</h4>
+                    <p>Nossa equipe entrará em contato</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if not session.usuario_id %}
+    <div class="text-center mt-5">
+        <p class="text-muted">Já tem uma conta? <a href="{{ url_for('login') }}" class="text-decoration-none">Faça login aqui</a></p>
+        <p class="text-muted">Quer ver as vagas disponíveis? <a href="{{ url_for('vagas_publicas') }}" class="text-decoration-none">Clique aqui</a></p>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    border-radius: 15px;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+}
+</style>
+{% endblock %}

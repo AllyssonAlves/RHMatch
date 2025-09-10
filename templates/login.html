@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Login - RHMatch{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h2 class="mb-0"><i class="bi bi-box-arrow-in-right"></i> Login</h2>
+            </div>
+            <div class="card-body p-5">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label for="email" class="form-label">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" name="email" required 
+                                   placeholder="seu@email.com">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="senha" class="form-label">Senha</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="senha" name="senha" required 
+                                   placeholder="Sua senha">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> Entrar
+                    </button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted">Não tem conta? 
+                        <a href="{{ url_for('cadastro') }}" class="text-decoration-none">Cadastre-se aqui</a>
+                    </p>
+                </div>
+                <!--
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h6 class="text-center mb-2">Acesso Administrativo</h6>
+                    <p class="text-center small text-muted mb-0">
+                        Email: admin@rhmatch.com<br>
+                        Senha: admin123
+                    </p>
+                </div>
+                -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

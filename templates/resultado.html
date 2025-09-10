@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Resultado da Análise{% endblock %}
+
+{% block content %}
+<h2>Resultado da Análise: {{ nome_analise }}</h2>
+
+<div class="alert alert-success">
+    Análise concluída com sucesso! 
+    <a href="{{ url_for('download_file', filename=relatorio) }}" class="alert-link">
+        Clique aqui para baixar o relatório completo em PDF
+    </a>.
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h4>Ranking de Candidatos</h4>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Posição</th>
+                        <th>Candidato</th>
+                        <th>Pontuação</th>
+                        <th>Palavras-chave Encontradas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for candidato in candidatos|sort(attribute='pontuacao', reverse=true) %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ candidato.nome }}</td>
+                        <td>
+                            <span class="badge bg-primary">{{ candidato.pontuacao }}</span>
+                            {% for i in range(candidato.pontuacao) if i < 5 %}
+                            ⭐
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% for palavra, dados in candidato.resultados.items() %}
+                            <span class="badge bg-secondary">{{ palavra }}: {{ dados.quantidade }}</span>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('analise') }}" class="btn btn-primary">Nova Análise</a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Voltar ao Dashboard</a>
+</div>
+{% endblock %}

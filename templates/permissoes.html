@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Gerenciar Permissões{% endblock %}
+
+{% block content %}
+<h2>Gerenciar Permissões</h2>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h4>Atribuir Permissão a Perfil</h4>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('atribuir_permissao') }}">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="mb-3">
+                        <label for="perfil_id" class="form-label">Perfil</label>
+                        <select class="form-select" id="perfil_id" name="perfil_id" required>
+                            {% for perfil in perfis %}
+                            <option value="{{ perfil.id }}">{{ perfil.nome }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="mb-3">
+                        <label for="permissao_id" class="form-label">Permissão</label>
+                        <select class="form-select" id="permissao_id" name="permissao_id" required>
+                            {% for permissao in permissoes %}
+                            <option value="{{ permissao.id }}">{{ permissao.nome }} - {{ permissao.descricao }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2 align-self-end">
+                    <button type="submit" class="btn btn-primary">Atribuir</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Perfis do Sistema</h4>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for perfil in perfis %}
+                    <div class="list-group-item">
+                        <h5 class="mb-1">{{ perfil.nome }}</h5>
+                        <p class="mb-1">{{ perfil.descricao }}</p>
+                        <small>Permissões: 
+                            {% for permissao in perfil.permissoes %}
+                            <span class="badge bg-secondary">{{ permissao.nome }}</span>
+                            {% endfor %}
+                        </small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Permissões Disponíveis</h4>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for permissao in permissoes %}
+                    <div class="list-group-item">
+                        <h5 class="mb-1">{{ permissao.nome }}</h5>
+                        <p class="mb-1">{{ permissao.descricao }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

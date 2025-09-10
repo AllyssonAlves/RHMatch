@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Análise de Currículos{% endblock %}
+
+{% block content %}
+<h2>Análise de Currículos</h2>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h4>Configurar Análise</h4>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('processar_analise') }}" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="nome_analise" class="form-label">Nome da Análise</label>
+                <input type="text" class="form-control" id="nome_analise" name="nome_analise" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="arquivos" class="form-label">Selecionar Currículos (PDF)</label>
+                <input class="form-control" type="file" id="arquivos" name="arquivos" multiple accept=".pdf" required>
+                <div class="form-text">Selecione um ou mais arquivos PDF para análise.</div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Palavras-chave para Busca</label>
+                <div class="row">
+                    {% for palavra in palavras_chave %}
+                    <div class="col-md-3 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="palavras_chave" value="{{ palavra.palavra }}" id="pc{{ palavra.id }}">
+                            <label class="form-check-label" for="pc{{ palavra.id }}">
+                                {{ palavra.palavra }}
+                            </label>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Executar Análise</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

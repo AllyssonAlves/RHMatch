@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Vagas Disponíveis - RHMatch{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-briefcase"></i> Vagas Disponíveis - RhMatch</h2>
+    <span class="badge bg-primary">{{ vagas|length }} vagas</span>
+</div>
+
+<div class="row">
+    {% for vaga in vagas %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">{{ vaga.titulo }}</h5>
+            </div>
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">
+                    <i class="bi bi-building"></i> RhMatch
+                </h6>
+                
+                <p class="card-text">{{ vaga.descricao }}</p>
+                
+                <h6 class="mt-4">Requisitos:</h6>
+                <ul class="list-unstyled">
+                    {% for requisito in vaga.requisitos.split('\n') %}
+                        {% if requisito.strip() %}
+                        <li><i class="bi bi-check-circle text-success"></i> {{ requisito }}</li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+                
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="bi bi-calendar"></i> Publicada em: {{ vaga.data_criacao.strftime('%d/%m/%Y') }}
+                    </small>
+                </div>
+            </div>
+            <div class="card-footer bg-light">
+                {% if session.usuario_id and session.usuario_email != 'admin@rhmatch.com' %}
+                    <a href="{{ url_for('candidatar', vaga_id=vaga.id) }}" class="btn btn-success w-100">
+                        <i class="bi bi-send-check"></i> Candidatar-se
+                    </a>
+                {% elif not session.usuario_id %}
+                    <div class="d-grid">
+                        <a href="{{ url_for('login') }}" class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-right"></i> Faça login para se candidatar
+                        </a>
+                    </div>
+                {% else %}
+                    <button class="btn btn-secondary w-100" disabled>
+                        <i class="bi bi-shield-lock"></i> Acesso restrito
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not vagas %}
+<div class="text-center py-5">
+    <i class="bi bi-briefcase" style="font-size: 4rem; color: #6c757d;"></i>
+    <h4 class="mt-3">Nenhuma vaga disponível no momento</h4>
+    <p class="text-muted">Volte em breve para novas oportunidades.</p>
+</div>
+{% endif %}
+{% endblock %}

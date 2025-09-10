@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Candidato{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    <span class="badge bg-primary">Candidato</span>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-primary">
+            <div class="card-body">
+                <i class="bi bi-send-check text-primary" style="font-size: 2.5rem;"></i>
+                <h3 class="card-title mt-2">{{ candidaturas }}</h3>
+                <p class="card-text">Candidaturas Enviadas</p>
+                <a href="{{ url_for('minhas_candidaturas') }}" class="btn btn-outline-primary btn-sm">
+                    Ver Todas <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <i class="bi bi-briefcase text-success" style="font-size: 2.5rem;"></i>
+                <h3 class="card-title mt-2">{{ vagas_ativas }}</h3>
+                <p class="card-text">Vagas Disponíveis</p>
+                <a href="{{ url_for('vagas_publicas') }}" class="btn btn-outline-success btn-sm">
+                    Ver Vagas <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-info">
+            <div class="card-body">
+                <i class="bi bi-person-check text-info" style="font-size: 2.5rem;"></i>
+                <h3 class="card-title mt-2">{{ session.usuario_nome.split()[0] }}</h3>
+                <p class="card-text">Seu Perfil</p>
+                <span class="badge bg-info">Ativo</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Vagas Recentes</h5>
+            </div>
+            <div class="card-body">
+                {% if vagas_recentes %}
+                    <div class="list-group">
+                        {% for vaga in vagas_recentes %}
+                        <a href="{{ url_for('vagas_publicas') }}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ vaga.titulo }}</h6>
+                                <small class="text-muted">{{ vaga.data_criacao.strftime('%d/%m') }}</small>
+                            </div>
+                            <small class="text-muted">{{ vaga.descricao[:60] }}...</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">Nenhuma vaga recente disponível.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-lightning-charge"></i> Ações Rápidas</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('vagas_publicas') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-search"></i> Procurar Vagas
+                    </a>
+                    <a href="{{ url_for('minhas_candidaturas') }}" class="btn btn-outline-success">
+                        <i class="bi bi-list-check"></i> Minhas Candidaturas
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">
+                        <i class="bi bi-box-arrow-right"></i> Sair
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Gerentes de Análise - Admin RHMatch{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-people-fill"></i> Gerentes de Análise</h2>
+    <span class="badge bg-primary">Gestão de Equipe</span>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-person-check"></i> Gerentes Ativos</h5>
+            </div>
+            <div class="card-body">
+                {% if gerentes %}
+                <div class="list-group">
+                    {% for gerente in gerentes %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ gerente.nome }}</strong><br>
+                            <small class="text-muted">{{ gerente.email }}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-success me-2">Gerente</span>
+                            <a href="{{ url_for('rebaixar_gerente', usuario_id=gerente.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Rebaixar este gerente?')">
+                                <i class="bi bi-arrow-down"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">Nenhum gerente designado.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-person-plus"></i> Promover para Gerente</h5>
+            </div>
+            <div class="card-body">
+                {% if usuarios %}
+                <div class="list-group">
+                    {% for usuario in usuarios %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ usuario.nome }}</strong><br>
+                            <small class="text-muted">{{ usuario.email }}</small>
+                        </div>
+                        <a href="{{ url_for('promover_gerente', usuario_id=usuario.id) }}" class="btn btn-sm btn-outline-success" onclick="return confirm('Promover este usuário a gerente?')">
+                            <i class="bi bi-arrow-up"></i> Promover
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">Nenhum usuário disponível para promoção.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0"><i class="bi bi-info-circle"></i> Permissões de Gerente</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>✅ Permissões concedidas:</h6>
+                <ul class="small">
+                    <li>Acessar análise de currículos</li>
+                    <li>Realizar análises automáticas</li>
+                    <li>Visualizar relatórios completos</li>
+                    <li>Exportar resultados</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6>❌ Permissões restritas:</h6>
+                <ul class="small">
+                    <li>Gerenciar outros usuários</li>
+                    <li>Acessar configurações do sistema</li>
+                    <li>Visualizar todos os dados administrativos</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

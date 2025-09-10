@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+<p>Bem-vindo ao RHMatch, {{ session['usuario_nome'] }}!</p>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Análises Realizadas</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ analises_count }}</h5>
+                <p class="card-text">Total de análises realizadas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Usuários Ativos</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ usuarios_count }}</h5>
+                <p class="card-text">Usuários ativos no sistema</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Palavras-chave</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ palavras_count }}</h5>
+                <p class="card-text">Palavras-chave cadastradas</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h4>Últimas Análises</h4>
+    <div class="list-group">
+        {% for analise in ultimas_analises %}
+        <div class="list-group-item">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ analise.nome_analise }}</h5>
+                <small>{{ analise.data_criacao.strftime('%d/%m/%Y %H:%M') }}</small>
+            </div>
+            <p class="mb-1">Realizada por: {{ analise.usuario.nome }}</p>
+        </div>
+        {% else %}
+        <div class="list-group-item">
+            Nenhuma análise realizada ainda.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Relatórios - Admin RHMatch{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-graph-up"></i> Relatórios de Análise</h2>
+    <span class="badge bg-primary">{{ analises|length }} análises</span>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-info">
+            <tr>
+                <th>Candidato</th>
+                <th>Vaga</th>
+                <th>Compatibilidade</th>
+                <th>Data Análise</th>
+                <th>Relatório</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for analise in analises %}
+            <tr>
+                <td>
+                    <strong>{{ analise.candidato.nome }}</strong>
+                    <br>
+                    <small class="text-muted">{{ analise.candidato.email }}</small>
+                </td>
+                <td>{{ analise.vaga.titulo }}</td>
+                <td>
+                    <div class="progress" style="height: 20px;">
+                        <div class="progress-bar bg-{{ 'success' if analise.compatibilidade >= 80 else 'warning' if analise.compatibilidade >= 60 else 'danger' }}" 
+                             <div class="barra-progresso compatibilidade-{{ analise.compatibilidade }}"></div>
+                            {{ analise.compatibilidade }}%
+                        </div>
+                    </div>
+                </td>
+                <td>{{ analise.data_analise.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalAnalise{{ analise.id }}">
+                        <i class="bi bi-eye"></i> Ver
+                    </button>
+                </td>
+            </tr>
+            
+            <!-- Modal -->
+            <div class="modal fade" id="modalAnalise{{ analise.id }}" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title">Análise de Candidatura</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Candidato</h6>
+                                    <p><strong>{{ analise.candidato.nome }}</strong><br>
+                                    {{ analise.candidato.email }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Vaga</h6>
+                                    <p><strong>{{ analise.vaga.titulo }}</strong></p>
+                                </div>
+                            </div>
+                            
+                            <hr>
+                            
+                            <div class="row">
+                                <div class="col-md-4 text-center">
+                                    <div class="card border-0">
+                                        <div class="card-body">
+                                            <h1 class="display-4 text-{{ 'success' if analise.compatibilidade >= 80 else 'warning' if analise.compatibilidade >= 60 else 'danger' }}">
+                                                {{ analise.compatibilidade }}%
+                                            </h1>
+                                            <p class="text-muted">Compatibilidade</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-8">
+                                    <h6>Pontos Fortes</h6>
+                                    <p class="text-success">{{ analise.pontos_fortes }}</p>
+                                    
+                                    <h6>Pontos a Desenvolver</h6>
+                                    <p class="text-warning">{{ analise.pontos_fracos }}</p>
+                                    
+                                    <h6>Recomendações</h6>
+                                    <p class="text-info">{{ analise.recomendacoes }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if not analises %}
+<div class="text-center py-5">
+    <i class="bi bi-clipboard-data" style="font-size: 4rem; color: #6c757d;"></i>
+    <h4 class="mt-3">Nenhuma análise realizada</h4>
+    <p class="text-muted">As análises aparecerão aqui após processar as candidaturas.</p>
+</div>
+{% endif %}
+{% endblock %}
